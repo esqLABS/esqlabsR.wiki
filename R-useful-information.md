@@ -1,5 +1,14 @@
 This wiki is intended to compile knowledge and experience around using R software environment.
 
+### Reading/writing excel files
+- To suppress annoying messages when reading Excel files with `readxl::read_excel`, use the argument `.name_repair` like this (from [here](https://github.com/tidyverse/tibble/issues/632#issuecomment-520940427)):
+
+```read_excel(
+  readxl_example('clippy.xlsx'),
+  .name_repair = ~ vctrs::vec_as_names(..., repair = "unique", quiet = TRUE)
+)
+```
+
 ### Useful shortcuts
 
 - Find in files: `Ctrl + Shift + F`
